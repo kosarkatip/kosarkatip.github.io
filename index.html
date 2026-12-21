@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="sr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Košarka Tip | rezultati</title>
+<meta name="description" content="Tipovi za poene po četvrtinama, NBA i Evroliga. Rezultati, profit i današnji tipovi.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0b0d11;--card:#14181f;--line:#222833;--txt:#eef1f6;--mut:#8a93a3;--grn:#34d27b;--red:#f05a52;--yel:#f2c14e;--acc:#ff8a3d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 -apple-system,Segoe UI,Roboto,Inter,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:22px;margin:0}h1 b{color:var(--acc)}
+.upd{color:var(--mut);font-size:13px;margin-top:2px}
+.tg{background:var(--acc);color:#141414;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:700;font-size:14px;white-space:nowrap}
+h2{font-size:18px;margin:34px 0 12px;display:flex;align-items:center;gap:8px}
+h2 .n{background:var(--card);border:1px solid var(--line);color:var(--mut);font-size:13px;font-weight:500;padding:1px 9px;border-radius:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.big .v{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.big .l{color:var(--mut);font-size:13px;margin-top:4px}
+.strip{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-top:12px}
+.strip b{color:var(--txt)}
+.pos{color:var(--grn)}.neg{color:var(--red)}.mut{color:var(--mut)}
+.ch{position:relative;height:230px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--txt);color:#111;border-color:var(--txt)}
+/* tip kartice */
+.tip{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}
+.ico.win{background:rgba(52,210,123,.14)}.ico.loss{background:rgba(240,90,82,.14)}.ico.ceka{background:rgba(242,193,78,.14)}.ico.push{background:#20252e}
+.tip .m{flex:1;min-width:0}.tip .t{font-weight:600;line-height:1.3}
+.tip .s{color:var(--mut);font-size:13.5px}
+.tip .r{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.tip .r small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:1px}
+.b-new{background:var(--acc);color:#141414}.b-lg{background:#20252e;color:var(--mut);font-weight:600}
+.empty{color:var(--mut);text-align:center;padding:22px 10px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mut);font-size:14px;padding:8px 2px;list-style:none}
+summary::-webkit-details-marker{display:none}summary:before{content:"▸ ";}details[open] summary:before{content:"▾ "}
+.game{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:14.5px}
+.game:last-child{border-bottom:0}.game .mut{font-size:13px}
+/* trake */
+.bar{margin:12px 0}.bar .top{display:flex;justify-content:space-between;font-size:14.5px}
+.bar .tr{height:10px;background:#232a35;border-radius:6px;overflow:hidden;margin-top:6px}
+.bar .tr i{display:block;height:100%;border-radius:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.filters input{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px}
+.more{display:block;width:100%;background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px;font:inherit;font-size:14px;cursor:pointer;margin-top:4px}
+.howto p{margin:8px 0;color:#c7cfda;font-size:14.5px}
+.foot{color:var(--mut);font-size:12.5px;text-align:center;margin-top:40px}
+@media(max-width:560px){.hero{grid-template-columns:1fr 1fr}.hero .big:first-child{grid-column:1/3}.big .v{font-size:26px}.grid2{grid-template-columns:1fr}.ch{height:200px}}
+</style></head><body><div class="wrap">
+
+<header><div><h1>🏀 Košarka <b>Tip</b></h1><div class="upd">Osveženo <span id="upd"></span></div></div>
+<a class="tg" id="tg" href="#">Telegram</a></header>
+
+<div class="hero" id="hero"></div>
+<div class="strip" id="strip"></div>
+
+<h2>Večeras <span class="n" id="nTonight"></span></h2>
+<div id="tonight"></div>
+<details id="dGames"><summary id="sGames"></summary><div class="card" id="games"></div></details>
+
+<h2>Profit</h2>
+<div class="card"><div class="tabs" id="rng"><button data-d="0" class="on">Sve</button><button data-d="30">30 dana</button><button data-d="7">7 dana</button></div>
+<div class="ch"><canvas id="cProfit"></canvas></div>
+<div class="mut" style="font-size:13px;margin-top:8px">Ulog 1 jedinica po tipu (npr. 1 jedinica = 500 din).</div></div>
+
+<h2>Poslednji tipovi</h2>
+<div class="filters"><input id="fTim" placeholder="Pretraži tim…"></div>
+<div id="hist"></div><button class="more" id="moreBtn">Prikaži još</button>
+
+<h2>Gde najbolje pogađamo</h2>
+<div class="grid2"><div class="card" id="byLeague"></div><div class="card" id="bySide"></div></div>
+
+<h2>Sredine <span class="n" id="nMid"></span></h2>
+<div class="card" id="midSum"></div>
+<details><summary>Sve sredine</summary><div id="mids"></div></details>
+
+<h2>Kako radi</h2>
+<details class="card howto"><summary>Šta je tip, a šta sredina?</summary>
+<p><b>Tip</b> je MINUS ili PLUS za broj poena u jednoj četvrtini. Primer: „3. četvrtina MINUS 58.5” znači da u 3. četvrtini padne 58 poena ili manje.</p>
+<p>Bot poredi naviku svakog tima po četvrtinama sa granicama <b>Meridiana</b> i <b>Volcana</b>. Tip šalje samo kad vidi prednost i kad je kvota bar 1.75.</p>
+<p><b>Sredina</b>: dve kladionice imaju različite granice. Igra se PLUS na nižoj i MINUS na višoj. Ako padne između, prolaze oba tiketa.</p>
+<p class="mut">Ovo nije garancija dobitka. Igraj odgovorno.</p></details>
+
+<div class="foot">Košarka Tip · automatski osvežava bot</div>
+</div>
+<script>
+const D = {"osvezeno": "21.12.2026. 14:50", "tipovi": [{"id": 1, "ts": 1797292800, "datum": "15.12. 01:00", "dan": "2026-12-15", "liga": "NBA", "dom": "Detroit Pistons", "gost": "Brooklyn Nets", "q": 3, "strana": "PLUS", "granica": 51.5, "kvota": 1.93, "odigrano": 54.0, "ishod": "win", "profit": 0.93, "procena": 53.3, "kladionica": null, "zvezdice": null}, {"id": 2, "ts": 1797292800, "datum": "15.12. 01:00", "dan": "2026-12-15", "liga": "NBA", "dom": "Orlando Magic", "gost": "Philadelphia 76ers", "q": 3, "strana": "PLUS", "granica": 51.5, "kvota": 1.84, "odigrano": 56.0, "ishod": "win", "profit": 0.84, "procena": 52.6, "kladionica": null, "zvezdice": null}, {"id": 3, "ts": 1797292800, "datum": "15.12. 01:00", "dan": "2026-12-15", "liga": "NBA", "dom": "Charlotte Hornets", "gost": "Toronto Raptors", "q": 3, "strana": "MINUS", "granica": 54.5, "kvota": 1.89, "odigrano": 58.0, "ishod": "loss", "profit": -1.0, "procena": 53.7, "kladionica": null, "zvezdice": null}, {"id": 4, "ts": 1797294600, "datum": "15.12. 01:30", "dan": "2026-12-15", "liga": "NBA", "dom": "Boston Celtics", "gost": "Washington Wizards", "q": 3, "strana": "PLUS", "granica": 51.5, "kvota": 1.83, "odigrano": 62.0, "ishod": "win", "profit": 0.83, "procena": 53.8, "kladionica": null, "zvezdice": null}, {"id": 5, "ts": 1797300000, "datum": "15.12. 03:00", "dan": "2026-12-15", "liga": "NBA", "dom": "Utah Jazz", "gost": "Minnesota Timberwolves", "q": 3, "strana": "MINUS", "granica": 58.5, "kvota": 1.9, "odigrano": 64.0, "ishod": "loss", "profit": -1.0, "procena": 57.0, "kladionica": null, "zvezdice": null}, {"id": 6, "ts": 1797354000, "datum": "15.12. 18:00", "dan": "2026-12-15", "liga": "Evroliga", "dom": "Maccabi", "gost": "Zalgiris", "q": 4, "strana": "PLUS", "granica": 42.5, "kvota": 1.65, "odigrano": 35.0, "ishod": "loss", "profit": -1.0, "procena": 44.9, "kladionica": null, "zvezdice": null}, {"id": 7, "ts": 1797362100, "datum": "15.12. 20:15", "dan": "2026-12-15", "liga": "Evroliga", "dom": "Fenerbahce", "gost": "Hapoel TLV", "q": 4, "strana": "PLUS", "granica": 40.5, "kvota": 1.64, "odigrano": 26.0, "ishod": "loss", "profit": -1.0, "procena": 42.4, "kladionica": null, "zvezdice": null}, {"id": 8, "ts": 1797449400, "datum": "16.12. 20:30", "dan": "2026-12-16", "liga": "Evroliga", "dom": "Baskonia", "gost": "FC Barcelona", "q": 4, "strana": "MINUS", "granica": 41.5, "kvota": 2.13, "odigrano": 40.0, "ishod": "win", "profit": 1.13, "procena": 41.0, "kladionica": null, "zvezdice": null}, {"id": 9, "ts": 1797465600, "datum": "17.12. 01:00", "dan": "2026-12-17", "liga": "NBA", "dom": "Indiana Pacers", "gost": "Golden State Warriors", "q": 3, "strana": "MINUS", "granica": 60.5, "kvota": 1.88, "odigrano": 51.0, "ishod": "win", "profit": 0.88, "procena": 58.7, "kladionica": null, "zvezdice": null}, {"id": 10, "ts": 1797465600, "datum": "17.12. 01:00", "dan": "2026-12-17", "liga": "NBA", "dom": "Charlotte Hornets", "gost": "LA Clippers", "q": 3, "strana": "MINUS", "granica": 55.5, "kvota": 1.83, "odigrano": 48.0, "ishod": "win", "profit": 0.83, "procena": 54.1, "kladionica": null, "zvezdice": null}, {"id": 11, "ts": 1797471000, "datum": "17.12. 02:30", "dan": "2026-12-17", "liga": "NBA", "dom": "Houston Rockets", "gost": "Milwaukee Bucks", "q": 3, "strana": "MINUS", "granica": 59.5, "kvota": 1.91, "odigrano": 56.0, "ishod": "win", "profit": 0.91, "procena": 58.8, "kladionica": null, "zvezdice": null}, {"id": 12, "ts": 1797615000, "datum": "18.12. 18:30", "dan": "2026-12-18", "liga": "Evroliga", "dom": "Anadolu Efes", "gost": "Milan", "q": 4, "strana": "MINUS", "granica": 39.5, "kvota": 2.14, "odigrano": 32.0, "ishod": "win", "profit": 1.14, "procena": 39.6, "kladionica": null, "zvezdice": null}, {"id": 13, "ts": 1797622200, "datum": "18.12. 20:30", "dan": "2026-12-18", "liga": "Evroliga", "dom": "Baskonia", "gost": "Paris", "q": 4, "strana": "MINUS", "granica": 43.5, "kvota": 2.06, "odigrano": 27.0, "ishod": "win", "profit": 1.06, "procena": 43.1, "kladionica": null, "zvezdice": null}, {"id": 14, "ts": 1797640200, "datum": "19.12. 01:30", "dan": "2026-12-19", "liga": "NBA", "dom": "Boston Celtics", "gost": "Utah Jazz", "q": 3, "strana": "MINUS", "granica": 58.5, "kvota": 1.81, "odigrano": 78.0, "ishod": "loss", "profit": -1.0, "procena": 57.2, "kladionica": null, "zvezdice": null}, {"id": 15, "ts": 1797811200, "datum": "21.12. 01:00", "dan": "2026-12-21", "liga": "NBA", "dom": "New Orleans Pelicans", "gost": "San Antonio Spurs", "q": 2, "strana": "MINUS", "granica": 57.5, "kvota": 1.97, "odigrano": 44.0, "ishod": "win", "profit": 0.97, "procena": 56.8, "kladionica": null, "zvezdice": null}], "sredine": [{"datum": "18.12. 20:30", "liga": "Evroliga", "dom": "Baskonia", "gost": "Paris", "q": 3, "plus": "Meridian 42.5 @ 1.65", "minus": "Volcano 45.5 @ 1.85", "odigrano": 49.0, "ishod": "one", "din": -128, "ulog": 1000}, {"datum": "18.12. 20:45", "liga": "Evroliga", "dom": "FC Barcelona", "gost": "Virtus Bologna", "q": 1, "plus": "Volcano 42.5 @ 1.90", "minus": "Meridian 43.5 @ 2.14", "odigrano": 46.0, "ishod": "one", "din": 6, "ulog": 1000}, {"datum": "18.12. 20:45", "liga": "Evroliga", "dom": "FC Barcelona", "gost": "Virtus Bologna", "q": 2, "plus": "Volcano 41.5 @ 1.95", "minus": "Meridian 43.5 @ 2.04", "odigrano": 52.0, "ishod": "one", "din": -3, "ulog": 1000}, {"datum": "18.12. 20:45", "liga": "Evroliga", "dom": "FC Barcelona", "gost": "Virtus Bologna", "q": 3, "plus": "Volcano 41.5 @ 1.83", "minus": "Meridian 43.5 @ 1.96", "odigrano": 60.0, "ishod": "one", "din": -54, "ulog": 1000}, {"datum": "19.12. 02:00", "liga": "NBA", "dom": "New Orleans Pelicans", "gost": "Sacramento Kings", "q": 3, "plus": "Volcano 55.5 @ 1.80", "minus": "Meridian 57.5 @ 1.87", "odigrano": 56.0, "ishod": "both", "din": 834, "ulog": 1000}, {"datum": "21.12. 04:00", "liga": "NBA", "dom": "LA Clippers", "gost": "Indiana Pacers", "q": 2, "plus": "Meridian 54.5 @ 1.90", "minus": "Volcano 57.5 @ 1.80", "odigrano": 61.0, "ishod": "one", "din": -76, "ulog": 1000}, {"datum": "21.12. 04:00", "liga": "NBA", "dom": "LA Clippers", "gost": "Indiana Pacers", "q": 3, "plus": "Volcano 56.5 @ 1.95", "minus": "Meridian 58.5 @ 1.86", "odigrano": 69.0, "ishod": "one", "din": -48, "ulog": 1000}], "mecevi": [{"vreme": "22.12. 01:00", "ts": 1797897600, "liga": "NBA", "dom": "Charlotte Hornets", "gost": "Philadelphia 76ers", "status": "NS", "ukupno": 212.5, "cetvrtine": [{"q": 2, "procena": 54.4, "kladionice": [{"k": "Meridian", "g": 54.5, "v": 1.84, "m": 1.87}]}, {"q": 3, "procena": 53.2, "kladionice": [{"k": "Meridian", "g": 52.5, "v": 1.93, "m": 1.78}]}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 01:00", "ts": 1797897600, "liga": "NBA", "dom": "Cleveland Cavaliers", "gost": "New York Knicks", "status": "NS", "ukupno": 219.5, "cetvrtine": [{"q": 2, "procena": 55.2, "kladionice": [{"k": "Meridian", "g": 56.5, "v": 1.89, "m": 1.81}]}, {"q": 3, "procena": 55.4, "kladionice": [{"k": "Meridian", "g": 53.5, "v": 1.82, "m": 1.88}]}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 01:00", "ts": 1797897600, "liga": "NBA", "dom": "Orlando Magic", "gost": "Sacramento Kings", "status": "NS", "ukupno": 217.5, "cetvrtine": [{"q": 2, "procena": 56.1, "kladionice": [{"k": "Meridian", "g": 55.5, "v": 1.78, "m": 1.93}]}, {"q": 3, "procena": 54.3, "kladionice": [{"k": "Meridian", "g": 53.5, "v": 1.89, "m": 1.82}]}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 01:30", "ts": 1797899400, "liga": "NBA", "dom": "Brooklyn Nets", "gost": "Portland Trail Blazers", "status": "NS", "ukupno": 221.5, "cetvrtine": [{"q": 2, "procena": 56.7, "kladionice": [{"k": "Meridian", "g": 56.5, "v": 1.82, "m": 1.89}]}, {"q": 3, "procena": 55.0, "kladionice": [{"k": "Meridian", "g": 54.5, "v": 1.9, "m": 1.81}]}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 01:30", "ts": 1797899400, "liga": "NBA", "dom": "Miami Heat", "gost": "Chicago Bulls", "status": "NS", "ukupno": 235.5, "cetvrtine": [{"q": 2, "procena": 58.9, "kladionice": [{"k": "Meridian", "g": 56.5, "v": 1.9, "m": 1.8}]}, {"q": 3, "procena": 60.2, "kladionice": [{"k": "Meridian", "g": 61.5, "v": 1.83, "m": 1.87}]}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 02:00", "ts": 1797901200, "liga": "NBA", "dom": "Minnesota Timberwolves", "gost": "Phoenix Suns", "status": "NS", "ukupno": 221.5, "cetvrtine": [{"q": 2, "procena": 56.6, "kladionice": [{"k": "Meridian", "g": 56.5, "v": 1.79, "m": 1.92}]}, {"q": 3, "procena": 55.9, "kladionice": [{"k": "Meridian", "g": 54.5, "v": 1.86, "m": 1.84}]}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 02:00", "ts": 1797901200, "liga": "NBA", "dom": "New Orleans Pelicans", "gost": "Memphis Grizzlies", "status": "NS", "ukupno": 228.5, "cetvrtine": [{"q": 2, "procena": 57.4, "kladionice": [{"k": "Meridian", "g": 58.5, "v": 1.87, "m": 1.84}]}, {"q": 3, "procena": 57.4, "kladionice": [{"k": "Meridian", "g": 55.5, "v": 1.79, "m": 1.92}]}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 02:00", "ts": 1797901200, "liga": "NBA", "dom": "San Antonio Spurs", "gost": "Milwaukee Bucks", "status": "NS", "ukupno": 223.5, "cetvrtine": [{"q": 2, "procena": 56.6, "kladionice": [{"k": "Meridian", "g": 54.5, "v": 1.9, "m": 1.81}]}, {"q": 3, "procena": 57.4, "kladionice": [{"k": "Meridian", "g": 58.5, "v": 1.86, "m": 1.84}]}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 04:00", "ts": 1797908400, "liga": "NBA", "dom": "Los Angeles Lakers", "gost": "Indiana Pacers", "status": "NS", "ukupno": 228.5, "cetvrtine": [{"q": 2, "procena": 57.3, "kladionice": [{"k": "Meridian", "g": 54.5, "v": 1.81, "m": 1.9}]}, {"q": 3, "procena": 57.8, "kladionice": [{"k": "Meridian", "g": 59.5, "v": 1.78, "m": 1.93}]}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 04:30", "ts": 1797910200, "liga": "NBA", "dom": "LA Clippers", "gost": "Denver Nuggets", "status": "NS", "ukupno": 230.5, "cetvrtine": [{"q": 2, "procena": 57.0, "kladionice": [{"k": "Meridian", "g": 55.5, "v": 1.91, "m": 1.8}]}, {"q": 3, "procena": 59.0, "kladionice": [{"k": "Meridian", "g": 60.5, "v": 1.83, "m": 1.88}]}], "poslat": [], "kandidat": [{"q": 3, "strana": "MINUS", "granica": 60.5, "kvota": 1.88, "kladionica": "Meridian"}]}, {"vreme": "22.12. 18:00", "ts": 1797958800, "liga": "Evroliga", "dom": "Besiktas", "gost": "Fenerbahce", "status": "NS", "ukupno": 165.5, "cetvrtine": [{"q": 4, "procena": 42.1, "kladionice": [{"k": "Meridian", "g": 41.5, "v": 1.88, "m": 1.82}]}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 19:45", "ts": 1797965100, "liga": "Evroliga", "dom": "Hapoel TLV", "gost": "Partizan", "status": "NS", "ukupno": null, "cetvrtine": [{"q": 4, "procena": null, "kladionice": []}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 20:00", "ts": 1797966000, "liga": "Evroliga", "dom": "LDLC ASVEL", "gost": "FC Barcelona", "status": "NS", "ukupno": null, "cetvrtine": [{"q": 4, "procena": null, "kladionice": []}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 20:00", "ts": 1797966000, "liga": "Evroliga", "dom": "Bayern Munich", "gost": "Olympiacos", "status": "NS", "ukupno": null, "cetvrtine": [{"q": 4, "procena": null, "kladionice": []}], "poslat": [], "kandidat": []}, {"vreme": "22.12. 20:30", "ts": 1797967800, "liga": "Evroliga", "dom": "Virtus Bologna", "gost": "Real Madrid", "status": "NS", "ukupno": null, "cetvrtine": [{"q": 4, "procena": null, "kladionice": []}], "poslat": [], "kandidat": []}], "forma": [{"tim": "Charlotte Hornets", "liga": "NBA", "posl5": 108.8, "sezona": 102.9}, {"tim": "Philadelphia 76ers", "liga": "NBA", "posl5": 100.6, "sezona": 111.5}, {"tim": "Cleveland Cavaliers", "liga": "NBA", "posl5": 115.4, "sezona": 115.3}, {"tim": "New York Knicks", "liga": "NBA", "posl5": 108.8, "sezona": 108.8}, {"tim": "Orlando Magic", "liga": "NBA", "posl5": 111.0, "sezona": 110.4}, {"tim": "Sacramento Kings", "liga": "NBA", "posl5": 110.2, "sezona": 106.2}, {"tim": "Brooklyn Nets", "liga": "NBA", "posl5": 106.6, "sezona": 112.2}, {"tim": "Portland Trail Blazers", "liga": "NBA", "posl5": 109.4, "sezona": 114.3}, {"tim": "Miami Heat", "liga": "NBA", "posl5": 114.2, "sezona": 119.9}, {"tim": "Chicago Bulls", "liga": "NBA", "posl5": 116.8, "sezona": 115.8}, {"tim": "Minnesota Timberwolves", "liga": "NBA", "posl5": 118.0, "sezona": 116.1}, {"tim": "Phoenix Suns", "liga": "NBA", "posl5": 117.4, "sezona": 112.3}, {"tim": "New Orleans Pelicans", "liga": "NBA", "posl5": 109.2, "sezona": 113.2}, {"tim": "Memphis Grizzlies", "liga": "NBA", "posl5": 116.8, "sezona": 115.4}, {"tim": "San Antonio Spurs", "liga": "NBA", "posl5": 110.0, "sezona": 115.1}, {"tim": "Milwaukee Bucks", "liga": "NBA", "posl5": 106.4, "sezona": 109.8}, {"tim": "Los Angeles Lakers", "liga": "NBA", "posl5": 119.2, "sezona": 116.0}, {"tim": "Indiana Pacers", "liga": "NBA", "posl5": 117.6, "sezona": 114.8}, {"tim": "LA Clippers", "liga": "NBA", "posl5": 107.0, "sezona": 109.1}, {"tim": "Denver Nuggets", "liga": "NBA", "posl5": 119.0, "sezona": 115.2}, {"tim": "Besiktas", "liga": "Evroliga", "posl5": 76.0, "sezona": 84.6}, {"tim": "Fenerbahce", "liga": "Evroliga", "posl5": 87.4, "sezona": 85.2}, {"tim": "Hapoel TLV", "liga": "Evroliga", "posl5": 87.4, "sezona": 89.6}, {"tim": "Partizan", "liga": "Evroliga", "posl5": 80.6, "sezona": 79.6}, {"tim": "LDLC ASVEL", "liga": "Evroliga", "posl5": 84.2, "sezona": 86.5}, {"tim": "FC Barcelona", "liga": "Evroliga", "posl5": 79.8, "sezona": 87.3}, {"tim": "Bayern Munich", "liga": "Evroliga", "posl5": 78.4, "sezona": 86.7}, {"tim": "Olympiacos", "liga": "Evroliga", "posl5": 85.6, "sezona": 88.3}, {"tim": "Virtus Bologna", "liga": "Evroliga", "posl5": 98.6, "sezona": 89.5}, {"tim": "Real Madrid", "liga": "Evroliga", "posl5": 95.6, "sezona": 95.3}], "ukljuceno": {"Evroliga": ["Q4"], "NBA": ["Q2", "Q3"]}, "kanal": "https://t.me/tipovibajo"};
+const $ = s => document.querySelector(s);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt !== undefined) e.textContent = txt; return e; };
+const f2 = x => (x > 0 ? "+" : "") + x.toFixed(2);
+const T = D.tipovi, done = T.filter(t => t.ishod === "win" || t.ishod === "loss"), now = Date.now() / 1000;
+const stat = rs => { const w = rs.filter(t => t.ishod === "win").length, l = rs.filter(t => t.ishod === "loss").length, p = rs.reduce((a, t) => a + (t.profit || 0), 0); return { w, l, n: w + l, p }; };
+const pct = s => s.n ? Math.round(100 * s.w / s.n) + "%" : "–";
+const QN = q => q + ". četvrtina";
+$("#upd").textContent = D.osvezeno; $("#tg").href = D.kanal;
+
+// ---- glavni brojevi
+(function () {
+  const s = stat(done), s7 = stat(done.filter(t => t.ts > now - 7 * 864e2));
+  [[pct(s), "prolaznost", s.n && s.w / s.n >= .54 ? "pos" : "neg"], [f2(s.p), "profit (jedinice)", s.p >= 0 ? "pos" : "neg"], [s.w + " / " + s.n, "prošlo tipova", ""]]
+    .forEach(([v, l, c]) => { const b = el("div", "big"); b.append(el("div", "v " + c, v), el("div", "l", l)); $("#hero").append(b); });
+  let run = 0, typ = ""; for (let i = done.length - 1; i >= 0; i--) { if (!typ) typ = done[i].ishod; if (done[i].ishod === typ) run++; else break; }
+  const st = $("#strip");
+  const a = el("span"); a.append("Poslednjih 7 dana: "); const b = el("b", s7.p >= 0 ? "pos" : "neg", pct(s7) + " · " + f2(s7.p)); a.append(b); st.append(a);
+  if (run) { const c = el("span"); c.append("Niz: "); c.append(el("b", typ === "win" ? "pos" : "neg", run + "× " + (typ === "win" ? "✅" : "❌"))); st.append(c); }
+})();
+
+// ---- vecaras
+function tipCard(t, extra) {
+  const d = el("div", "tip"); const ic = { win: "✅", loss: "❌", ceka: "⏳", push: "↩️", void: "–" }[t.ishod] || "⏳";
+  d.append(el("div", "ico " + (t.ishod || "ceka"), ic));
+  const m = el("div", "m"); const tt = el("div", "t", t.dom + " vs " + t.gost);
+  if (extra) tt.append(el("span", "badge b-new", extra));
+  m.append(tt, el("div", "s", QN(t.q) + " · " + t.strana + " " + t.granica + (t.kvota ? " @ " + t.kvota : "") + " · " + (t.liga || "")));
+  const r = el("div", "r");
+  if (t.ishod === "win" || t.ishod === "loss" || t.ishod === "push") { r.className += " " + (t.profit > 0 ? "pos" : t.profit < 0 ? "neg" : ""); r.append(f2(t.profit || 0)); r.append(el("small", "", "palo " + t.odigrano)); }
+  else { r.append(el("small", "", t.datum || t.vreme || "")); }
+  d.append(m, r); return d;
+}
+(function () {
+  const box = $("#tonight"); let n = 0;
+  T.filter(t => t.ishod === "ceka").forEach(t => { box.append(tipCard(t, "POSLAT")); n++; });
+  D.mecevi.forEach(g => g.kandidat.forEach(k => { box.append(tipCard({ dom: g.dom, gost: g.gost, q: k.q, strana: k.strana, granica: k.granica, kvota: k.kvota, liga: g.liga, ishod: "ceka", vreme: g.vreme }, "USKORO")); n++; }));
+  if (!n) box.append(el("div", "empty", "Za sada nema tipova. Bot šalje tip samo kad vidi prednost, obično 6 sati pre meča."));
+  $("#nTonight").textContent = n + (n === 1 ? " tip" : " tipova");
+  $("#sGames").textContent = "Svi mečevi u naredna 24h (" + D.mecevi.length + ")";
+  D.mecevi.forEach(g => { const r = el("div", "game"); const l = el("div"); l.append(el("div", "", g.dom + " vs " + g.gost), el("div", "mut", g.vreme + " · " + g.liga));
+    const st = g.poslat.length ? "tip poslat" : g.kandidat.length ? "tip uskoro" : "bez tipa"; r.append(l, el("div", g.poslat.length || g.kandidat.length ? "pos" : "mut", st)); $("#games").append(r); });
+  if (!D.mecevi.length) $("#dGames").style.display = "none";
+})();
+
+// ---- grafik
+Chart.defaults.color = "#8a93a3"; Chart.defaults.font.family = "inherit";
+let cP;
+function drawProfit(days) {
+  const rs = days ? done.filter(t => t.ts > now - days * 864e2) : done; let c = 0; const pts = [0].concat(rs.map(t => +(c += t.profit).toFixed(2)));
+  const col = c >= 0 ? "#34d27b" : "#f05a52"; if (cP) cP.destroy();
+  cP = new Chart($("#cProfit"), { type: "line", data: { labels: ["start"].concat(rs.map(t => t.datum.slice(0, 6))), datasets: [{ data: pts, borderColor: col, backgroundColor: col + "1f", fill: true, tension: .3, borderWidth: 3, pointRadius: 0, pointHoverRadius: 5 }] },
+    options: { maintainAspectRatio: false, interaction: { intersect: false, mode: "index" },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { title: i => i[0].dataIndex ? rs[i[0].dataIndex - 1].dom + " vs " + rs[i[0].dataIndex - 1].gost : "Početak", label: i => "Profit: " + f2(i.raw) } } },
+      scales: { x: { display: false }, y: { grid: { color: "#1b2029" }, border: { display: false } } } } });
+}
+drawProfit(0);
+document.querySelectorAll("#rng button").forEach(b => b.onclick = () => { document.querySelectorAll("#rng button").forEach(x => x.classList.remove("on")); b.classList.add("on"); drawProfit(+b.dataset.d); });
+
+// ---- poslednji tipovi
+(function () {
+  let shown = 10; const all = T.filter(t => t.ishod !== "ceka").slice().reverse();
+  function render() { const q = $("#fTim").value.toLowerCase(); const list = all.filter(t => !q || (t.dom + " " + t.gost).toLowerCase().includes(q));
+    const box = $("#hist"); box.innerHTML = ""; list.slice(0, shown).forEach(t => box.append(tipCard(t)));
+    if (!list.length) box.append(el("div", "empty", "Nema tipova"));
+    $("#moreBtn").style.display = list.length > shown ? "block" : "none"; }
+  $("#fTim").oninput = () => { shown = 10; render(); }; $("#moreBtn").onclick = () => { shown += 20; render(); }; render();
+})();
+
+// ---- gde pogadjamo
+function bars(box, title, groups) {
+  box.append(el("div", "", "")); box.firstChild.append(el("b", "", title));
+  Object.entries(groups).forEach(([k, rs]) => { const s = stat(rs); if (!s.n) return; const w = Math.round(100 * s.w / s.n);
+    const d = el("div", "bar"); const top = el("div", "top"); top.append(el("span", "", k), el("span", s.p >= 0 ? "pos" : "neg", w + "% · " + f2(s.p)));
+    const tr = el("div", "tr"); const i = el("i"); i.style.width = w + "%"; i.style.background = w >= 54 ? "var(--grn)" : "var(--red)"; tr.append(i);
+    d.append(top, tr, el("div", "mut", s.w + " od " + s.n)); d.lastChild.style.fontSize = "12.5px"; box.append(d); });
+}
+const grp = f => done.reduce((m, t) => ((m[f(t)] = m[f(t)] || []).push(t), m), {});
+bars($("#byLeague"), "Po ligi", grp(t => t.liga));
+bars($("#bySide"), "MINUS ili PLUS", grp(t => t.strana));
+
+// ---- sredine
+(function () {
+  const M = D.sredine, dn = M.filter(m => m.ishod === "both" || m.ishod === "one"), both = dn.filter(m => m.ishod === "both").length, din = dn.reduce((a, m) => a + (m.din || 0), 0);
+  $("#nMid").textContent = M.length;
+  const s = $("#midSum"); s.style.display = "grid"; s.style.gridTemplateColumns = "1fr 1fr"; s.style.textAlign = "center";
+  [[both + " / " + dn.length, "pogođeno oba tiketa", ""], [(din >= 0 ? "+" : "") + din + " din", "ukupno (na 1000 din)", din >= 0 ? "pos" : "neg"]].forEach(([v, l, c]) => { const d = el("div"); d.append(el("div", "", "")); d.firstChild.append(el("b", c, v)); d.firstChild.style.fontSize = "24px"; d.append(el("div", "mut", l)); d.lastChild.style.fontSize = "13px"; s.append(d); });
+  M.slice().reverse().forEach(m => { const ish = m.ishod === "both" ? "win" : m.ishod === "one" ? "push" : "ceka";
+    const t = { dom: m.dom, gost: m.gost, q: m.q, strana: "PLUS " + m.plus.split(" ")[1] + " / MINUS", granica: m.minus.split(" ")[1], kvota: null, liga: m.liga, ishod: ish === "push" ? "push" : ish, profit: null, datum: m.datum, odigrano: m.odigrano };
+    const c = tipCard(t); const r = c.querySelector(".r"); r.innerHTML = ""; r.className = "r " + (m.din > 0 ? "pos" : m.din < 0 ? "neg" : "");
+    r.append(m.din === null ? "čeka" : (m.din > 0 ? "+" : "") + m.din + " din"); if (m.odigrano !== null) r.append(el("small", "", "palo " + m.odigrano)); $("#mids").append(c); });
+  if (!M.length) $("#mids").append(el("div", "empty", "Još nema sredina"));
+})();
+</script></body></html>
